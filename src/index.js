@@ -1,13 +1,19 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
+import Header from './components/header/header';
+import Banner from './components/banner/banner';
+import Contact from './components/contact/contact'
+import Footer from './components/footer/footer';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <Header />
+    <Banner />
+    <Contact />
+    <Footer />
   </React.StrictMode>
 );
 
