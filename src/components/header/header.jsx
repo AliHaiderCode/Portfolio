@@ -1,4 +1,48 @@
+import React, { useEffect, useState } from 'react';
+
 function Header() {
+    const [isDarkMode, setIsDarkMode] = useState(window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    useEffect(() => {
+        const darkModeIcon = document.querySelector('.dark-mode-icon');
+        const lightModeIcon = document.querySelector('.light-mode-icon');
+        const darkVersionIcons = document.querySelectorAll('.dark-version-logo');
+        const lightVersionIcons = document.querySelectorAll('.light-version-logo');
+        const toggleMode = () => {
+            setIsDarkMode(prevMode => !prevMode);
+        };
+        const updateMode = (isDark) => {
+            if (isDark) {
+                darkModeIcon.style.display = 'none';
+                lightModeIcon.style.display = 'block';
+                document.body.classList.add('dark');
+                darkVersionIcons.forEach(icon => {
+                    icon.style.display = 'none';
+                });
+                lightVersionIcons.forEach(icon => {
+                    icon.style.display = 'block';
+                });
+            } else {
+                darkModeIcon.style.display = 'block';
+                lightModeIcon.style.display = 'none';
+                document.body.classList.remove('dark');
+                darkVersionIcons.forEach(icon => {
+                    icon.style.display = 'block';
+                });
+                lightVersionIcons.forEach(icon => {
+                    icon.style.display = 'none';
+                });
+            }
+        };
+        updateMode(isDarkMode);
+        darkModeIcon.addEventListener('click', toggleMode);
+        lightModeIcon.addEventListener('click', toggleMode);
+        return () => {
+            darkModeIcon.removeEventListener('click', toggleMode);
+            lightModeIcon.removeEventListener('click', toggleMode);
+        };
+    }, [isDarkMode]);
+
     return (
         <>
             <section className="main-header">
