@@ -1,18 +1,50 @@
-function Banner() {
+import React, { useState, useEffect } from 'react';
+
+const titles = ["Web Developer", "App Developer"];
+
+const Banner = () => {
+    const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
+    const [displayedText, setDisplayedText] = useState("");
+    const [index, setIndex] = useState(0);
+    const [isRemoving, setIsRemoving] = useState(false);
+
+    useEffect(() => {
+        const handleTitleChange = () => {
+            const currentTitle = titles[currentTitleIndex];
+
+            if (!isRemoving && index < currentTitle.length) {
+                setDisplayedText(currentTitle.slice(0, index + 1));
+                setIndex(index + 1);
+            } else if (isRemoving && index > 0) {
+                setDisplayedText(currentTitle.slice(0, index - 1));
+                setIndex(index - 1);
+            } else if (index === currentTitle.length) {
+                setTimeout(() => setIsRemoving(true), 3000);
+            } else if (index === 0 && isRemoving) {
+                setIsRemoving(false);
+                setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
+            }
+        };
+
+        const interval = setInterval(handleTitleChange, isRemoving ? 100 : 200);
+
+        return () => clearInterval(interval);
+    }, [index, isRemoving, currentTitleIndex]);
+
     return (
-       <>
-            <section className="bg-white transition-all duration-200 dark:bg-gray-900">
-                <div className="grid container lg:pt-2 px-8 py-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 pb-0 lg:pb-0 lg:grid-cols-12">
+        <>
+            <section className="transition-all duration-200 bg-white dark:bg-gray-900">
+                <div className="container grid px-8 py-8 pb-0 mx-auto lg:pt-2 lg:gap-8 xl:gap-0 lg:py-16 lg:pb-0 lg:grid-cols-12">
                     <div className="mr-auto place-self-center lg:col-span-7">
-                        <pre className="dark:text-white text-sm text-black">Hi, my name is</pre>
+                        <pre className="text-sm text-black dark:text-white">Hi, I am</pre>
                         <h1
-                            className="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-8xl dark:text-white main-title-text relative">Ali Haider</h1>
-                        <h1 className="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-5xl dark:text-white">Top rated <span className="px-2 text-white secondary-title-text bg-blue-700 rounded-md">Web Developer</span></h1>
-                        <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">From
-                            checkout to global sales tax compliance, companies around the world use Flowbite to simplify their
-                            payment stack.</p>
-                        <a href="https://www.linkedin.com/in/ali-haider-455601244/" target="blank"
-                            className="inline-flex items-center justify-center px-5 py-3 mr-3 text-base font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+                            className="relative max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-8xl dark:text-white main-title-text">Ali Haider</h1>
+                        <h1 className="max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-5xl dark:text-white">
+                            Top rated <span className={`px-4 py-2 text-white bg-blue-700 rounded-md secondary-title-text ${displayedText ? '' : 'hidden'}`}>{displayedText}</span>
+                        </h1>
+                        <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">Tech Leader, Shopify Plus Expert with extensive expertise in Web and App Development, Site Speed Optimization (SSO) & Conversion Rate Optimization (CRO).</p>
+                        <a href="https://www.linkedin.com/in/ali-haider-455601244/" target="_blank" rel="noreferrer"
+                            className="inline-flex items-center justify-center px-5 py-3 mr-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
                             LinkedIn
                             <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +53,7 @@ function Banner() {
                                     clipRule="evenodd"></path>
                             </svg>
                         </a>
-                        <a href="https://www.example.com/"
+                        <a href="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/Ali_Haider_Resume.pdf?v=1722463726" rel="noreferrer" target="_blank"
                             className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
                             See Resume
                         </a>
@@ -31,7 +63,7 @@ function Banner() {
                     </div>
                 </div>
             </section>
-       </>
+        </>
     );
 }
 

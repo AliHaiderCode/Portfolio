@@ -2,17 +2,17 @@ function Header() {
     return (
         <>
             <footer className="p-4 bg-white sm:p-6 dark:bg-gray-900">
-                <div className="mx-auto px-8 container">
+                <div className="container px-8 mx-auto">
                     <div className="md:flex md:justify-between">
                         <div className="mb-6 md:mb-0">
-                            <a href="https://www.example.com/" className="flex items-center">
+                            <a href="/" className="flex items-center">
                                 <img
-                                    className="w-auto h-8 lg:h-20 light-version-logo"
+                                    className="w-auto h-16 lg:h-20 light-version-logo"
                                     src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/DarkLogo-NoBG.png?v=1722208511"
                                     alt=""
                                 />
                                 <img
-                                    className="w-auto h-8 lg:h-20 dark-version-logo hidden"
+                                    className="hidden w-auto h-16 lg:h-20 dark-version-logo"
                                     src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/LightLogo-NoBG.png?v=1722208512"
                                     alt=""
                                 />
@@ -47,7 +47,7 @@ function Header() {
                     <hr className="my-6 border-gray-200 sm:mx-auto dark:border-gray-700 lg:my-8" />
                     <div className="sm:flex sm:items-center sm:justify-between">
                         <span className="text-sm text-gray-500 sm:text-center dark:text-gray-400">
-                            © 2024 <a href="https://www.example.com/" className="hover:underline">HaiderDev™</a>. All Rights Reserved.
+                            © 2024 <a href="/" className="hover:underline">HaiderDev™</a>. All Rights Reserved.
                         </span>
                         <div className="flex mt-4 space-x-6 sm:justify-center sm:mt-0">
                             <a
