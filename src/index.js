@@ -4,14 +4,14 @@ import './global.css';
 import Header from './components/header/header';
 import Banner from './components/banner/banner';
 import Contact from './components/contact/contact'
-// import AnnouncementBar from './components/announcementBar/announcementBar';
 import Footer from './components/footer/footer';
 import reportWebVitals from './reportWebVitals';
+import { Analytics } from "@vercel/analytics/react"
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    {/* <AnnouncementBar /> */}
+    <Analytics />
     <Header />
     <Banner />
     <Contact />
