@@ -43,6 +43,11 @@ function Header() {
         };
     }, [isDarkMode]);
 
+    const handleNavigation = (e, id) => {
+        e.preventDefault();
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+    
     return (
         <>
             <section className="main-header">
@@ -65,11 +70,11 @@ function Header() {
                                     className="text-base font-medium text-black transition-all duration-200 dark:text-white hover:text-blue-600 focus:text-blue-600">
                                     Github </a>
 
-                                <a href="https://www.linkedin.com/in/ali-haider-455601244/" title=""
+                                <a href="https://www.linkedin.com/in/ali-haider-455601244/" target='blank' title=""
                                     className="text-base font-medium text-black transition-all duration-200 dark:text-white hover:text-blue-600 focus:text-blue-600">
                                     LinkedIn </a>
 
-                                <a href="/" title=""
+                                <a href="#contact" title="" onClick={e => handleNavigation(e, 'contact')}
                                     className="text-base font-medium text-black transition-all duration-200 dark:text-white hover:text-blue-600 focus:text-blue-600">
                                     Contact </a>
 

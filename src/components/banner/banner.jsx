@@ -38,9 +38,9 @@ const Banner = () => {
                     <div className="mr-auto place-self-center lg:col-span-7">
                         <pre className="text-sm text-black dark:text-white">Hi, I am</pre>
                         <h1
-                            className="relative max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-8xl dark:text-white main-title-text">Ali Haider</h1>
-                        <h1 className="max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-5xl dark:text-white">
-                            Top rated <span className={`px-4 py-2 text-white bg-blue-700 rounded-md secondary-title-text ${displayedText ? '' : 'hidden'}`}>{displayedText}</span>
+                            className="relative max-w-2xl mb-0 text-4xl font-extrabold leading-none tracking-tight sm:mb-4 md:text-5xl xl:text-8xl dark:text-white main-title-text">Ali Haider</h1>
+                        <h1 className="max-w-2xl mt-4 mb-4 text-2xl font-extrabold leading-none tracking-tight sm:mt-0 md:text-5xl xl:text-5xl dark:text-white">
+                            Top rated <span className={`px-1 py-1 md:px-4 md:py-2 text-white bg-blue-700 rounded-md secondary-title-text ${displayedText ? '' : 'hidden'}`}>{displayedText}</span>
                         </h1>
                         <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">Tech Leader, Shopify Plus Expert with extensive expertise in Web and App Development, Site Speed Optimization (SSO) & Conversion Rate Optimization (CRO).</p>
                         <a href="https://www.linkedin.com/in/ali-haider-455601244/" target="_blank" rel="noreferrer"

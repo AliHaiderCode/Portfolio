@@ -1,7 +1,7 @@
 function Contact() {
     return (
         <>
-            <section className="transition-all duration-200 bg-white dark:bg-gray-900">
+            <section id="contact" className="transition-all duration-200 bg-white dark:bg-gray-900">
                 <div className="max-w-screen-md px-4 py-8 mx-auto lg:py-16">
                     <h2 className="mb-4 text-4xl font-extrabold tracking-tight text-center text-gray-900 dark:text-white">Contact Me</h2>
                     <p className="mb-8 font-light text-center text-gray-500 lg:mb-16 dark:text-gray-400 sm:text-xl">
