@@ -34,7 +34,7 @@ const Banner = () => {
     return (
         <>
             <section className="transition-all duration-200 bg-white dark:bg-gray-900">
-                <div className="container grid px-8 py-8 pb-0 mx-auto lg:pt-2 lg:gap-8 xl:gap-0 lg:py-16 lg:pb-0 lg:grid-cols-12">
+                <div className="grid px-4 py-8 pb-0 mx-auto md:px-4 xl:container lg:pt-2 lg:gap-8 xl:gap-0 lg:py-16 lg:pb-0 lg:grid-cols-12">
                     <div className="mr-auto place-self-center lg:col-span-7">
                         <pre className="text-sm text-black dark:text-white">Hi, I am</pre>
                         <h1
@@ -42,9 +42,9 @@ const Banner = () => {
                         <h1 className="max-w-2xl mt-4 mb-4 text-2xl font-extrabold leading-none tracking-tight sm:mt-0 md:text-5xl xl:text-5xl dark:text-white">
                             Top rated <span className={`px-1 py-1 md:px-4 md:py-2 text-white bg-blue-700 rounded-md secondary-title-text ${displayedText ? '' : 'hidden'}`}>{displayedText}</span>
                         </h1>
-                        <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">Tech Leader, Shopify Plus Expert with extensive expertise in Web and App Development, Site Speed Optimization (SSO) & Conversion Rate Optimization (CRO).</p>
+                        <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">Tech Leader and Shopify Plus Expert with extensive expertise in Web & App Development, passionate about optimizing site speed and boosting conversion rates.</p>
                         <a href="https://www.linkedin.com/in/ali-haider-455601244/" target="_blank" rel="noreferrer"
-                            className="inline-flex items-center justify-center px-5 py-3 mr-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+                            className="inline-flex items-center justify-center px-3 py-2 mr-3 text-base font-medium text-center text-white bg-blue-700 rounded-lg sm:px-5 sm:py-3 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
                             LinkedIn
                             <svg className="w-5 h-5 ml-2 -mr-1" fill="currentColor" viewBox="0 0 20 20"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ const Banner = () => {
                             </svg>
                         </a>
                         <a href="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/Ali_Haider_Resume.pdf?v=1722463726" rel="noreferrer" target="_blank"
-                            className="inline-flex items-center justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
+                            className="inline-flex items-center justify-center px-3 py-2 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg sm:px-5 sm:py-3 hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
                             See Resume
                         </a>
                     </div>

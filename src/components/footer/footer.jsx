@@ -1,18 +1,18 @@
 function Header() {
     return (
         <>
-            <footer className="p-4 bg-white sm:p-6 dark:bg-gray-900">
-                <div className="container px-8 mx-auto">
+            <footer className="p-4 bg-white xl:p-6 dark:bg-gray-900">
+                <div className="mx-auto xl:px-8 xl:container">
                     <div className="md:flex md:justify-between">
                         <div className="mb-6 md:mb-0">
                             <a href="/" className="flex items-center">
                                 <img
-                                    className="w-auto h-16 lg:h-20 light-version-logo"
+                                    className="relative w-auto h-16 -left-5 lg:h-20 light-version-logo"
                                     src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/DarkLogo-NoBG.png?v=1722208511"
                                     alt=""
                                 />
                                 <img
-                                    className="hidden w-auto h-16 lg:h-20 dark-version-logo"
+                                    className="relative hidden w-auto h-16 -left-5 lg:h-20 dark-version-logo"
                                     src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/LightLogo-NoBG.png?v=1722208512"
                                     alt=""
                                 />
