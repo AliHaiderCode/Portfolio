@@ -51,15 +51,15 @@ function Header() {
     return (
         <>
             <section className="main-header">
-                <header className="py-2 transition-all duration-200 bg-white lg:pt-6 dark:bg-gray-900">
-                    <div className="container px-4 mx-auto sm:px-6 lg:px-8">
+                <header className="py-4 transition-all duration-200 bg-white lg:pt-6 dark:bg-gray-900">
+                    <div className="px-4 mx-auto xl:container">
                         <nav className="flex items-center justify-between h-16 lg:h-20">
                             <div className="flex-shrink-0">
                                 <a href="/" title="" className="flex">
-                                    <img className="w-auto h-16 lg:h-20 light-version-logo"
+                                    <img className="relative w-auto h-16 -left-5 lg:h-20 light-version-logo"
                                         src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/DarkLogo-NoBG.png?v=1722208511"
                                         alt="" />
-                                    <img className="hidden w-auto h-16 lg:h-20 dark-version-logo"
+                                    <img className="relative hidden w-auto h-16 -left-5 lg:h-20 dark-version-logo"
                                         src="https://cdn.shopify.com/s/files/1/0885/5296/4396/files/LightLogo-NoBG.png?v=1722208512"
                                         alt="" />
                                 </a>
@@ -83,7 +83,7 @@ function Header() {
                                     Pricing </a> */}
                             </div>
 
-                            <div className="flex ml-10">
+                            <div className="flex mr-2 md:mr-0 md:ml-10">
                                 <div className="flex cursor-pointer">
                                     <div className="dark-mode-icon">
                                         <svg height="20px" width="20px" version="1.1" id="Capa_1"
