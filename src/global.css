@@ -24,6 +24,14 @@
   display: block;
 }
 
+.dark .quick-links {
+    fill: black;
+}
+
+.quick-links {
+    fill: white;
+}
+
 @keyframes blinkTextCursor {
   from {
     border-right-color: black;
