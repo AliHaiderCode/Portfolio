@@ -32,6 +32,24 @@
     fill: white;
 }
 
+@media(min-width:1280px){
+  .image-cls-fix{
+    min-height:551.47px;
+  }
+}
+
+@media(min-width:1535px){
+  .image-cls-fix{
+    min-height:665px;
+  }
+}
+
+@media(max-width:768px){
+  .image-cls-fix{
+    min-height:363.76px;
+  }
+}
+
 @keyframes blinkTextCursor {
   from {
     border-right-color: black;
