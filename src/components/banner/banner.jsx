@@ -58,7 +58,7 @@ const Banner = () => {
                             See Resume
                         </a>
                     </div>
-                    <div className="lg:mt-0 lg:col-span-5 lg:flex">
+                    <div className="lg:mt-0 lg:col-span-5 lg:flex image-cls-fix">
                         <img src={'https://cdn.shopify.com/s/files/1/0885/5296/4396/files/Main_Image.png?v=1722257303'} alt="Logo" />
                     </div>
                 </div>
