@@ -19,21 +19,21 @@ const Banner = () => {
                 setDisplayedText(currentTitle.slice(0, index - 1));
                 setIndex(index - 1);
             } else if (index === currentTitle.length) {
-                setTimeout(() => setIsRemoving(true), 3000);
+                setTimeout(() => setIsRemoving(true), 1500);
             } else if (index === 0 && isRemoving) {
                 setIsRemoving(false);
                 setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
             }
         };
 
-        const interval = setInterval(handleTitleChange, isRemoving ? 100 : 200);
+        const interval = setInterval(handleTitleChange, isRemoving ? 40 : 200);
 
         return () => clearInterval(interval);
     }, [index, isRemoving, currentTitleIndex]);
 
     return (
         <>
-            <section className="transition-all duration-200 bg-white dark:bg-gray-900">
+            <section className="overflow-hidden transition-all duration-200 bg-white dark:bg-gray-900">
                 <div className="grid px-4 py-8 pb-0 mx-auto md:px-4 xl:container lg:pt-2 lg:gap-8 xl:gap-0 lg:py-16 lg:pb-0 lg:grid-cols-12">
                     <div className="mr-auto place-self-center lg:col-span-7">
                         <pre className="text-sm text-black dark:text-white">Hi, I am</pre>

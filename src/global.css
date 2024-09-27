@@ -32,6 +32,27 @@
     fill: white;
 }
 
+body .image-cls-fix:after {
+    content: "";
+    width: 100%;
+    display: block;
+    position: absolute;
+    height: 60px;
+    bottom: -30px;
+    background: white;
+    filter: blur(10px);
+    transition: all .2s ease;
+    border-radius: 20px;
+}
+
+body .image-cls-fix {
+    position: relative;
+}
+
+body.dark .image-cls-fix:after {
+     background: rgb(17 24 39/var(--tw-bg-opacity));
+}
+
 @media(min-width:1280px){
   .image-cls-fix{
     min-height:551.47px;

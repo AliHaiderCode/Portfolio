@@ -9,7 +9,7 @@ const Portfolio = () => {
 
     return (
         <>
-            <section className="pt-20 pb-12 lg:pt-[120px] lg:pb-[90px] bg-white  dark:bg-gray-900">
+            <section id="portfolio" className="pt-20 pb-12 transition-all duration-200 lg:pt-[120px] lg:pb-[90px] bg-white  dark:bg-gray-900">
                 <div className="px-4 mx-auto md:px-4 xl:container">
                     <div className="flex flex-wrap -mx-4">
                         <div className="w-full px-4">
