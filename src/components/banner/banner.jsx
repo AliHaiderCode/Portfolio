@@ -1,35 +1,50 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
-const titles = ["Web Developer", "App Developer"];
+const titles = ["Web Developer", "App Developer", "Shopify Expert", "Tech Leader"];
+
+const TYPING_SPEED = 200;
+const DELETING_SPEED = 90;
+const PAUSE_AFTER_TYPING = 1500;
 
 const Banner = () => {
-    const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
     const [displayedText, setDisplayedText] = useState("");
-    const [index, setIndex] = useState(0);
-    const [isRemoving, setIsRemoving] = useState(false);
+    const titleIndex = useRef(0);
+    const charIndex = useRef(0);
+    const isDeleting = useRef(false);
 
     useEffect(() => {
-        const handleTitleChange = () => {
-            const currentTitle = titles[currentTitleIndex];
+        let timeout;
 
-            if (!isRemoving && index < currentTitle.length) {
-                setDisplayedText(currentTitle.slice(0, index + 1));
-                setIndex(index + 1);
-            } else if (isRemoving && index > 0) {
-                setDisplayedText(currentTitle.slice(0, index - 1));
-                setIndex(index - 1);
-            } else if (index === currentTitle.length) {
-                setTimeout(() => setIsRemoving(true), 1500);
-            } else if (index === 0 && isRemoving) {
-                setIsRemoving(false);
-                setCurrentTitleIndex((prev) => (prev + 1) % titles.length);
+        const tick = () => {
+            const current = titles[titleIndex.current];
+
+            if (!isDeleting.current) {
+                charIndex.current += 1;
+                setDisplayedText(current.slice(0, charIndex.current));
+
+                if (charIndex.current === current.length) {
+                    timeout = setTimeout(() => {
+                        isDeleting.current = true;
+                        timeout = setTimeout(tick, DELETING_SPEED);
+                    }, PAUSE_AFTER_TYPING);
+                    return;
+                }
+                timeout = setTimeout(tick, TYPING_SPEED);
+            } else {
+                charIndex.current -= 1;
+                setDisplayedText(current.slice(0, charIndex.current));
+
+                if (charIndex.current === 0) {
+                    isDeleting.current = false;
+                    titleIndex.current = (titleIndex.current + 1) % titles.length;
+                }
+                timeout = setTimeout(tick, DELETING_SPEED);
             }
         };
 
-        const interval = setInterval(handleTitleChange, isRemoving ? 40 : 200);
-
-        return () => clearInterval(interval);
-    }, [index, isRemoving, currentTitleIndex]);
+        timeout = setTimeout(tick, TYPING_SPEED);
+        return () => clearTimeout(timeout);
+    }, []);
 
     return (
         <>

@@ -25,7 +25,7 @@ function Header() {
                                     <li className="mb-4">
                                         <a
                                             target="blank"
-                                            href="https://github.com/Aliecomexperts77"
+                                            href="https://github.com/Ali-BlueStout"
                                             className="hover:underline"
                                         >
                                             Github
@@ -88,7 +88,7 @@ function Header() {
                                 </svg>
                             </a>
                             <a
-                                href="https://github.com/Aliecomexperts77"
+                                href="https://github.com/Ali-BlueStout"
                                 target="blank"
                                 className="text-gray-500 hover:text-gray-900 dark:hover:text-white"
                             >

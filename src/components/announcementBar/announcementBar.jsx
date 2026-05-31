@@ -1,28 +1,29 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React from 'react';
+import Marquee from 'react-fast-marquee';
+
+const messages = [
+    'Under Maintenance',
+    'Still Updating Content',
+    'Please Check Soon',
+];
+
+// Feed 8 sets as children — the library clones the whole set once internally,
+// giving 16 sets total. No gap possible on any screen size.
+const track = Array(8).fill(messages).flat();
 
 function AnnouncementBar() {
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    const announcementElements = useMemo(() => [
-        <p key={0} className="text-white uppercase transition-all duration-400">20% Off - On each project starting from 1st August 2024</p>,
-        <p key={1} className="text-white uppercase transition-all duration-400">Hurry Up!!! 20% Off - On each project</p>,
-        <p key={2} className="text-white uppercase transition-all duration-400">Lets discuss your project</p>
-    ], []);
-
-    useEffect(() => {
-        const timerId = setInterval(() => {
-            setCurrentIndex((prevIndex) => (prevIndex + 1) % announcementElements.length);
-        }, 5000); // changes every 5 seconds
-
-        // cleanup function to clear interval when component unmounts
-        return () => clearInterval(timerId);
-    }, [announcementElements]);
-
     return (
-        <div className="py-1 overflow-hidden text-center transition-all duration-200 bg-blue-600">
-            {announcementElements.map((element, index) =>
-                React.cloneElement(element, { style: { opacity: currentIndex === index ? "1" : "0", height: currentIndex === index ? "auto" : "0"} })
-            )}
+        <div className="py-1 bg-blue-600 overflow-hidden">
+            <Marquee speed={100} gradient={false} pauseOnHover>
+                {track.map((msg, i) => (
+                    <span key={i} className="flex items-center shrink-0">
+                        <span className="text-white uppercase text-sm font-medium tracking-widest px-8">
+                            {msg}
+                        </span>
+                        <span className="text-white opacity-30 shrink-0 px-2">✦</span>
+                    </span>
+                ))}
+            </Marquee>
         </div>
     );
 }

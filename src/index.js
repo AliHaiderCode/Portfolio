@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './global.css';
+import AnnouncementBar from './components/announcementBar/announcementBar';
 import Header from './components/header/header';
 import Banner from './components/banner/banner';
 import Contact from './components/contact/contact'
@@ -14,6 +15,7 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <Analytics />
+    <AnnouncementBar />
     <Header />
     <QuickLinks />
     <Banner />
