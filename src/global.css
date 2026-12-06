@@ -2,80 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
-.dark-mode-icon {
-    display: none;
+/* Keep native UI (scrollbars, form controls) in sync with the theme toggle. */
+:root {
+  color-scheme: light dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
 }
 
-.light-mode-icon {
-    display: none;
-}
-
-.light-mode-icon svg path {
-    stroke: white;
-}
-
-.typedtext {
-  margin-top: 20%;
-  border-right: 2px solid black;
-  animation: blinkTextCursor 800ms steps(44) infinite normal;
-  height: 40px;
-  margin-bottom: 55px;
-  color: #000;
-  display: block;
-}
-
-.dark .quick-links {
-    fill: black;
-}
-
-.quick-links {
-    fill: white;
-}
-
-body .image-cls-fix:after {
-    content: "";
-    width: 100%;
-    display: block;
-    position: absolute;
-    height: 60px;
-    bottom: -30px;
-    background: white;
-    filter: blur(10px);
-    transition: all .2s ease;
-    border-radius: 20px;
-}
-
-body .image-cls-fix {
-    position: relative;
-}
-
-body.dark .image-cls-fix:after {
-     background: rgb(17 24 39/var(--tw-bg-opacity));
-}
-
-@media(min-width:1280px){
-  .image-cls-fix{
-    min-height:551.47px;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@media(min-width:1535px){
-  .image-cls-fix{
-    min-height:665px;
+/* Typing caret for the hero title */
+.typing-caret::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-inline-start: 4px;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: caret-blink 800ms steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
   }
 }
 
-@media(max-width:768px){
-  .image-cls-fix{
-    min-height:363.76px;
+@media (prefers-reduced-motion: reduce) {
+  .typing-caret::after {
+    animation: none;
   }
 }
 
-@keyframes blinkTextCursor {
-  from {
-    border-right-color: black;
-  }
-  to {
-    border-right-color: transparent;
+/* Mobile menu: sit just below the Menu button. Browsers without anchor positioning keep the fixed offset. */
+.menu-button {
+  anchor-name: --menu-button;
+}
+.site-menu {
+  top: 8.25rem;
+  top: calc(anchor(--menu-button bottom) + 0.75rem);
+}
+
+/* FAQ: slide open/closed where supported (progressive enhancement) */
+.faq-item::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.faq-item:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item::details-content {
+    transition: block-size 0.3s ease-in-out, content-visibility 0.3s ease-in-out;
+    transition-behavior: allow-discrete;
   }
 }
